@@ -62,7 +62,15 @@ A sale is credited to the Vidovo link that brought its buyer. The pixel keeps th
 $order->vidovo = Pixel::vidovoFromCookies($_COOKIE);
 ```
 
-It is `null` when the buyer is not tracked. A payment webhook or a background job has no cookies, so read it while the buyer is there. You can also pass on the text `vidovo('checkout')` gives your page.
+It is `null` when the buyer is not tracked. A payment webhook or a background job has no cookies, so read it while the buyer is there.
+
+If you get the pixel's cookie some other way, pass the `_vdv_visitor` value in `vidovo` as it is, and the SDK turns it into what Vidovo reads:
+
+```php
+$pixel->conversion(['event_name' => 'purchase', 'order_id' => '5001', 'vidovo' => $order->vdv_visitor_cookie]);
+```
+
+`vidovo` also takes the text `vidovo('checkout')` gives your page.
 
 Laravel encrypts cookies and empties the ones it did not write. Pass `$_COOKIE`, or add `_vdv_visitor`, `_vdv_kept` and `_vdv_off` to the cookies it leaves alone and pass `$request->cookies->all()`.
 

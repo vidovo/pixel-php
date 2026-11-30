@@ -180,6 +180,24 @@ final class PixelTest extends TestCase
         );
     }
 
+    public function testTakesTheCookieValueAsItIs(): void
+    {
+        $pixel = new Pixel(self::KEY, self::$base . '/ok');
+        $cookie = self::VISITOR . '.1795000600000.cSUMMER_ana.1795000500000';
+        $checkout = "1795000600000.{$cookie}";
+
+        $pixel->send([
+            ['type' => 'conversion', 'event_name' => 'purchase', 'order_id' => '1', 'vidovo' => $cookie],
+            ['type' => 'conversion', 'event_name' => 'purchase', 'order_id' => '2', 'vidovo' => $checkout],
+            ['type' => 'conversion', 'event_name' => 'purchase', 'order_id' => '3', 'vidovo' => 'not a visitor'],
+        ]);
+
+        $this->assertSame(
+            [$checkout, $checkout, 'not a visitor'],
+            array_column(self::received()['body']['events'], 'vidovo'),
+        );
+    }
+
     public function testReadsNothingWhenThereIsNoVisitorOrTrackingIsOff(): void
     {
         $this->assertNull(Pixel::vidovoFromCookies([]));

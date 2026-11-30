@@ -39,7 +39,9 @@ final class Pixel
     }
 
     /**
-     * A sale, a sign-up, a booked call: any event your pixel lists.
+     * A sale, a sign-up, a booked call: any event your pixel lists. vidovo is the buyer: what
+     * vidovoFromCookies() read, the text vidovo('checkout') gave your page, or the pixel's
+     * _vdv_visitor cookie value as it is.
      *
      * @param array{
      *     event_name: string,
@@ -49,7 +51,7 @@ final class Pixel
      *     currency?: string,
      *     customer_id?: string|int,
      *     discount_codes?: list<string>,
-     *     vidovo?: string,
+     *     vidovo?: string|null,
      *     visitor_id?: string,
      *     visit_id?: string,
      *     happened_at?: DateTimeInterface|string,
@@ -104,6 +106,12 @@ final class Pixel
         foreach ($events as &$event) {
             if (($event['happened_at'] ?? null) instanceof DateTimeInterface) {
                 $event['happened_at'] = $event['happened_at']->format(DateTimeInterface::RFC3339_EXTENDED);
+            }
+            // The pixel's cookie value, passed as it is, gets the time the buyer was last seen in
+            // front, as vidovoFromCookies() writes it.
+            if (($event['type'] ?? null) === 'conversion' && is_string($event['vidovo'] ?? null)
+                && preg_match(self::VISITOR_COOKIE, $event['vidovo'], $kept)) {
+                $event['vidovo'] = "{$kept[2]}.{$event['vidovo']}";
             }
         }
         unset($event);
