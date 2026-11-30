@@ -1,0 +1,27 @@
+{
+    "name": "vidovo/pixel-php",
+    "description": "Send conversions, refunds and cancellations from your server to the Vidovo pixel.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Vidovo\\Pixel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Vidovo\\Pixel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
