@@ -3,6 +3,12 @@
     "description": "Send conversions, refunds and cancellations from your server to the Vidovo pixel.",
     "type": "library",
     "license": "MIT",
+    "keywords": ["vidovo", "pixel", "conversions", "server-side tracking", "attribution"],
+    "homepage": "https://github.com/vidovo/pixel-php",
+    "support": {
+        "issues": "https://github.com/vidovo/pixel-php/issues",
+        "source": "https://github.com/vidovo/pixel-php"
+    },
     "require": {
         "php": ">=8.2",
         "ext-curl": "*",
